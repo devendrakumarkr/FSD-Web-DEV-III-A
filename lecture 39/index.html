@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Chat App</h1>
+    <input type="text" id="message" placeholder="enter  your message">
+    <input type="button" id="btn" value="Send" onclick="handleClick()">
+    <ul id="chatContainer"></ul>
+
+    <script>
+        const ws=new WebSocket("ws://localhost:3000")
+
+        const msg=document.getElementById("message")
+        const btn=document.getElementById("btn")
+        const chatBox=document.getElementById("chatContainer")
+
+        ws.onmessage=(event)=>{
+            const li=document.createElement("li")
+            li.innerText=event.data
+            chatBox.appendChild(li)
+        }
+
+        const handleClick=()=>{
+            ws.send(msg.value)
+        }
+    </script>
+</body>
+</html>
